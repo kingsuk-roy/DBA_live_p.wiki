@@ -30,4 +30,20 @@
 
 **Here inside the oracle directories i reached up to oracle home we can't delete anywhere no un necessary files found, also we can't delete anything from oracle home else database will crash.**
 
+## Now switched to grid user and have to monitor inside all the directories.
  
+Now inside grid this location there trace file and alert log also there, we have have clean accordingly.
+
+<img width="1055" height="816" alt="image" src="https://github.com/user-attachments/assets/a7ba32de-cf02-476b-8f5e-afec5b3a8b32" />
+
+**For deleting the trc and trm files command below.**
+
+command:
+```
+find /u01/app/grid/rdbms/test/test/trace -name ‘*.trc’ -mtime +2 -exec rm {} \ ;
+```
+
+Now trace file size is 47M.
+
+<img width="600" height="555" alt="image" src="https://github.com/user-attachments/assets/94936ff0-823b-4452-968e-6d24931c92b4" />
+
