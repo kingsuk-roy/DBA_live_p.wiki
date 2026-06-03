@@ -24,5 +24,10 @@
 
 **Only we can delete unnecessary file like trc and trm files.**
 
-**Right now inside the grid file and checking which one how much space occupied.**
+**Right now will go inside the oracle directories and check which one how much space occupied.**
 
+<img width="991" height="805" alt="image" src="https://github.com/user-attachments/assets/7df75cd0-90c3-4e0c-87cb-fe6388dda51e" />
+
+**Here inside the oracle directories i reached up to oracle home we can't delete anywhere no un necessary files found, also we can't delete anything from oracle home else database will crash.**
+
+ 
