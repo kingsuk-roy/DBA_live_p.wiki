@@ -100,3 +100,19 @@ Now trace file size is 47M.
 ## If we want to know where is my alert log location and trace file all those for that one view is there.
 
 **v$diag_info**
+
+<img width="940" height="433" alt="image" src="https://github.com/user-attachments/assets/c644d80a-4208-477a-b0b7-efeaa4b56615" />
+
+**Else we can search by : find /u01 -name (diag or any name)**
+
+<img width="940" height="392" alt="image" src="https://github.com/user-attachments/assets/fe571fcf-ca3e-4f29-8474-7690f106b15b" />
+
+## Monitoring Tablespace 
+
+**For monitoring tablespace view is “dba_tablespace_usage_metrics”**
+
+<img width="940" height="170" alt="image" src="https://github.com/user-attachments/assets/2acdd5e5-674e-405d-aad7-c713d22fcaa3" />
+
+**One more view “dba_data_files”**
+
+<img width="940" height="485" alt="image" src="https://github.com/user-attachments/assets/aead41cf-6b5b-477f-b928-f478bf45a6ed" />
