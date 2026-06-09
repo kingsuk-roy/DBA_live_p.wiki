@@ -47,3 +47,13 @@ Now trace file size is 47M.
 
 <img width="600" height="555" alt="image" src="https://github.com/user-attachments/assets/94936ff0-823b-4452-968e-6d24931c92b4" />
 
+**after delete file size got changed to 27M**
+
+<img width="940" height="583" alt="image" src="https://github.com/user-attachments/assets/bc3f22e9-7b5c-4046-b08c-09033434d382" />
+
+**Now inside the alert I have only one .xml file so cant delete that.**
+
+<img width="940" height="269" alt="image" src="https://github.com/user-attachments/assets/d493c155-9618-4242-85f0-e4c778a04983" />
+
+**Like that way we can monitor filesystem.**
+
