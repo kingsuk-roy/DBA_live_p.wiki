@@ -57,3 +57,10 @@ Now trace file size is 47M.
 
 **Like that way we can monitor filesystem.**
 
+## Monitoring the FRA
+
+****For monitoring the fra at first we have the check the location and size etc for that we have to type****
+
+****Show parameter recovery; we will get all the details.****
+
+
