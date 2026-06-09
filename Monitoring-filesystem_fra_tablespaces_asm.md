@@ -59,8 +59,44 @@ Now trace file size is 47M.
 
 ## Monitoring the FRA
 
-****For monitoring the fra at first we have the check the location and size etc for that we have to type****
+**For monitoring the fra at first we have the check the location and size etc for that we have to type**
 
-****Show parameter recovery; we will get all the details.****
+**Show parameter recovery; we will get all the details.**
 
+<img width="940" height="289" alt="image" src="https://github.com/user-attachments/assets/8c9522d2-a8e0-40fa-8c55-136a659ae6fc" />
 
+**For monitoring the FRA we have to go more details by view v$recovery_file_dest we get to know total space of fra how much used and how much remain.**
+
+**One more view foe flashback related recovery v$flashabck_database_log**
+
+<img width="940" height="104" alt="image" src="https://github.com/user-attachments/assets/141651de-55d9-4ee8-baa3-83550d88aeaa" />
+
+**As example our total space is now 12.43gb but used space came nearabout 10gb we have to delete data, so mainly we will delete olde archive log as per policy, from rman we have to delete that.**
+
+<img width="940" height="525" alt="image" src="https://github.com/user-attachments/assets/d6b4cf88-60aa-4120-a1db-37636e0f3f7b" />
+
+**I have deleted here sysdate -2 means two days archive log will be available.**
+
+**It also can monitoring from asm as well, got deleted.**
+
+<img width="940" height="484" alt="image" src="https://github.com/user-attachments/assets/71862d31-9e42-4b18-8b37-78d8f9bc79a4" />
+
+**Now we will check again how much space increase in fra area.**
+
+<img width="940" height="118" alt="image" src="https://github.com/user-attachments/assets/3e59a6be-0f56-43d0-aadf-9cf738479028" />
+
+**Used space got decrease prior it was 3.79 gb now 3.29 gb**
+
+**Now again I deleted archivelog ‘sysdate -1’**
+
+<img width="940" height="630" alt="image" src="https://github.com/user-attachments/assets/d034ddc1-6715-4559-9af3-a7c0fa8df8a3" />
+
+**Now only one days archivelog available.**
+
+<img width="940" height="527" alt="image" src="https://github.com/user-attachments/assets/01415794-92a8-47dc-8edc-296ecab61733" />
+
+**Like that way we will monitor FRA.**
+
+## If we want to know where is my alert log location and trace file all those for that one view is there.
+
+**v$diag_info**
