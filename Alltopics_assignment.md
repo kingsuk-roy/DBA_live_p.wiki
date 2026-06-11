@@ -57,3 +57,68 @@
 ## 8.	How to check which parameter files cannot be changed?
 
 **By v$parameter view in column ‘issys_modifiable’ value is showing ‘false’ we cant change DB need to downtime.**
+
+# PROCESS & SESSION:
+
+1.	## How to check total/active/inactive session?
+
+**By v$session view we can check active and inactive session.**
+**Here.**
+
+**Total session.**
+
+<img width="940" height="209" alt="image" src="https://github.com/user-attachments/assets/e5022c50-5431-436e-af42-40da593644a5" />
+
+**Total active session.**
+
+<img width="940" height="132" alt="image" src="https://github.com/user-attachments/assets/25d33655-5721-4b86-9e0f-89aea968e9fd" />
+
+**Total inactive session.**
+
+<img width="940" height="139" alt="image" src="https://github.com/user-attachments/assets/562696d8-1861-47ba-a889-65e3d8b19e44" />
+
+
+<img width="940" height="330" alt="image" src="https://github.com/user-attachments/assets/0c33fe00-cf69-4194-a988-bfd6cbdcca47" />
+
+## 2.How to identify and kill inactive session?
+
+**This is the inactive session.**
+
+<img width="940" height="150" alt="image" src="https://github.com/user-attachments/assets/28c5435c-f848-4fe0-a864-6bc23c79fbca" />
+
+**Now killed the inactive session.**
+
+<img width="940" height="298" alt="image" src="https://github.com/user-attachments/assets/a8fb8dd4-4366-4572-b93f-8e7d945712a0" />
+
+**After delete this its totally gone from v$session.**
+
+<img width="940" height="312" alt="image" src="https://github.com/user-attachments/assets/a4eb8f6f-f8ea-42fc-9070-05a012b2d120" />
+
+## 3. How to kill multiple inactive session via script?
+
+**Have to create one sqlfile, within that write the script. **
+**Whatever inactive session are there kill at time when run the script.**
+
+<img width="940" height="192" alt="image" src="https://github.com/user-attachments/assets/ccd0c035-051d-4fc5-88e3-33aba89aa602" />
+
+## 4.	Commands to check blocking session?
+
+**By view v$session we can check the blocking session.**
+
+## 5.	How to increase process parameters?
+
+**Here process value is showing 300 and its false, if we want to change the parameter have to do in spfile, also change will reflect again DB restart.**
+
+<img width="940" height="243" alt="image" src="https://github.com/user-attachments/assets/7ff4546f-6f92-45c1-952b-7a53bd34b3fb" />
+
+**Now I going for change, but its through the error as I was logged inside the pluggable, if any parameter related change have to logged in from main DB means container DB.**
+
+**After change it to 300 to 350 its not reflecting value till remain same.**
+
+<img width="940" height="449" alt="image" src="https://github.com/user-attachments/assets/63226410-e8a3-4bfb-9c5e-33136a7a9102" />
+
+
+**Shutdown the DB and again start now the value is showing 350.**
+
+<img width="940" height="356" alt="image" src="https://github.com/user-attachments/assets/288c5874-0b2d-465a-8ac9-8537e5d3c05f" />
+
