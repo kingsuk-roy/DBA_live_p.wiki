@@ -122,3 +122,36 @@
 
 <img width="940" height="356" alt="image" src="https://github.com/user-attachments/assets/288c5874-0b2d-465a-8ac9-8537e5d3c05f" />
 
+
+# ARCHIVELOG:
+
+## 1.How to set recovery file destination to '/u01/app/oracle/FRA'
+
+**My current location +FRA as I am using ASM environment, for change the location.**
+
+<img width="940" height="210" alt="image" src="https://github.com/user-attachments/assets/58d76268-4b01-44b9-b932-91ab7c51d8cb" />
+
+## 2.How to set recovery file destination Size to 8900MB
+
+**My current recovery file size 12732 MB, have to change it to 8900M**
+
+<img width="940" height="230" alt="image" src="https://github.com/user-attachments/assets/4d6c91f0-c2a5-49cd-9295-0f25e58bd8d1" />
+
+## 3.How to enable and disable archivelog?
+
+**By archive log list get to know my archivelog status, here its enable. If we want to change archive to noarchive database need to be in mount state. After change alter to open.**
+**We can change by query ‘alter database noarchivelog’.**
+
+<img width="940" height="247" alt="image" src="https://github.com/user-attachments/assets/c0661512-5983-45c1-ba58-4371de6981d0" />
+
+## 4.How to Check size of archive generation per day
+
+**We will check by view v$archived_log, here we will check only ‘completion_time’ and size like blocks * block_size. We will use trunc(completion_time) to get each day each data else like single day 28th it will come two or three times.**
+
+<img width="940" height="302" alt="image" src="https://github.com/user-attachments/assets/e04d4349-07bc-4fd8-a2cd-b423fc4893f0" />
+
+## 5.How to check FRA Usage?
+
+**We check by view v$recovery_file_dest, here limit 12732 MB already used 10006MB.**
+
+<img width="940" height="151" alt="image" src="https://github.com/user-attachments/assets/8d79fd85-3180-46f8-a678-1d814b19c9e9" />
