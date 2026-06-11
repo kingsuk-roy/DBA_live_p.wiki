@@ -60,7 +60,7 @@
 
 # PROCESS & SESSION:
 
-1.	## How to check total/active/inactive session?
+## 1.How to check total/active/inactive session?
 
 **By v$session view we can check active and inactive session.**
 **Here.**
