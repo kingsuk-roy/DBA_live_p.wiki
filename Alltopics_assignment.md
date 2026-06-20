@@ -219,7 +219,7 @@ Now start with restrict mode, and try to logged in with ‘kingsuk’ user its t
 
 **From restricted to it become allowed and ‘kingsuk’ user able to logged in.**
 
-## Listener & TNSnames:
+# Listener & TNSnames:
 
 ## 1.Create listener with port 1721 via netmgr.
 
@@ -288,4 +288,47 @@ Now start with restrict mode, and try to logged in with ‘kingsuk’ user its t
 /u01/app/oracle/diag/tnslsnr/localhost/listest/alert/log.xml
 
 <img width="940" height="347" alt="image" src="https://github.com/user-attachments/assets/465fd142-55a7-4047-8094-9dd4e78840ce" />
+
+
+# Tablespace and datafiles
+
+## 1.Create a tablespace sha_tb01.
+
+<img width="940" height="308" alt="image" src="https://github.com/user-attachments/assets/03836d55-ec5f-4cf8-9f41-2799201b0f1e" />
+
+
+## 2.Create a datafile named as shadb01.dbf in '/opt/stage/shadb01.dbf' with size 2GB
+
+**If want to create datafile at first I have to create tablespace within that same path else it will through error.**
+
+## 3.How to resize datafile sha_tb01.dbf to 4GB
+
+**By : alter database datafile ‘path’ resize 4G**
+
+<img width="940" height="153" alt="image" src="https://github.com/user-attachments/assets/cac69d2b-ad27-4366-af3a-9afbd7ac3347" />
+
+
+## 4.How to check list of datafiles and tablespaces in database.
+
+**By view dba_data_files**
+
+<img width="940" height="433" alt="image" src="https://github.com/user-attachments/assets/23954b73-df87-4bf3-b15c-d6c920af6eea" />
+
+
+## 5.Command to check tablespace utilization (%free,%used)
+
+**We can check by view ‘dba_tablespace_usage_metrics’**
+
+<img width="940" height="447" alt="image" src="https://github.com/user-attachments/assets/363459c3-d338-4aa9-8c47-584057afe922" />
+
+
+## 6.How will you check the number of datafile & its size which belongs to spcific tablespace.
+
+**By view ‘dba_data_files’ view we can check all those.**
+
+## 7.How to Drop non default datafile?
+
+**By query: alter tablespace users(tablespace name) drop datafile ‘(path of df)**
+
+**No default means within tablespace there should be more than 1 datafile.**
 
