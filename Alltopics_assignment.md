@@ -155,3 +155,137 @@
 **We check by view v$recovery_file_dest, here limit 12732 MB already used 10006MB.**
 
 <img width="940" height="151" alt="image" src="https://github.com/user-attachments/assets/8d79fd85-3180-46f8-a678-1d814b19c9e9" />
+
+# DB CREATE/DROP & MULTIPLEXING:
+
+# 2. Multiplexing of Controlfile to location '/u02/app/control03.ctl'
+
+**Currently I have only two control files ‘control01’ and ‘control02’.**
+
+<img width="940" height="194" alt="image" src="https://github.com/user-attachments/assets/b5784ea9-0ca8-414a-bc8f-e46df1c46345" />
+
+**Now we have to set another control another location /u02/app, already we have to create that path and set the control file.**
+
+<img width="940" height="139" alt="image" src="https://github.com/user-attachments/assets/bd665735-9d39-4f91-b087-7a2fa6bdddc1" />
+
+**After shutdown we have to copy any control file and pasted the same content inside ‘control03.ctl’**
+
+<img width="940" height="249" alt="image" src="https://github.com/user-attachments/assets/5ed91f69-da94-4370-9ab2-98b285ea3e8b" />
+
+**Again start the database and check the control files ‘control03.ctl’ also reflecting.**
+
+<img width="940" height="468" alt="image" src="https://github.com/user-attachments/assets/316604a5-e56d-47bf-9092-363c8fd103b4" />
+
+# 3.Multiplexing of Group & Member of Redologfile to different location.
+
+Currently I have three groups and each group has only one member and location also same.
+
+<img width="940" height="234" alt="image" src="https://github.com/user-attachments/assets/6a584e88-d4f5-4127-a8fd-8322db718cb4" />
+
+**Now I will create another one member for group 1 in different location.**
+**Inside /u02/app created.**
+
+**Now showing for group 1 two members two different logfile location.**
+
+<img width="940" height="301" alt="image" src="https://github.com/user-attachments/assets/7556a59b-0fdb-4954-b9ac-ede2abdc4a32" />
+
+## 4.How to resize relogfile
+
+**We cant resize the existing online logs, we have to create another group and provide the size accordingly like current size is for each group 200MB if we want to size 300MB the have to create another group 4.**
+
+## Startup & Shutdown Stages:
+
+## 1.How to start DB in restricted mode.
+
+**If our database is upon running, then we have to shu immediate and again start in restrict, prior we can check which user have ‘restricted session’ privilege. Only sys and dba user have ‘restrict session’ privilege**
+
+<img width="940" height="112" alt="image" src="https://github.com/user-attachments/assets/54c552c2-d79f-49e1-9030-074754e9a8fa" />
+
+Now start with restrict mode, and try to logged in with ‘kingsuk’ user its through error as Kingsuk don’t have ‘restrict session’ privilege.
+
+<img width="940" height="407" alt="image" src="https://github.com/user-attachments/assets/8b68a8bd-d68e-47c4-9786-1e60c5fd8e97" />
+
+**Also we can check from v$instance logins as now restricted mode or not.**
+
+<img width="721" height="295" alt="image" src="https://github.com/user-attachments/assets/a81d8c8a-2fb1-45a2-99ec-de755cda8adc" />
+
+## 2.How to bring DB to no restricted mode.
+
+**As my db currently running as restricted mode.**
+
+**Query: alter system disable restricted session;**
+
+<img width="940" height="609" alt="image" src="https://github.com/user-attachments/assets/1010089e-a257-4d25-9601-8cd1af8caa51" />
+
+**From restricted to it become allowed and ‘kingsuk’ user able to logged in.**
+
+## Listener & TNSnames:
+
+## 1.Create listener with port 1721 via netmgr.
+
+**Create a listener with 1721 port same process, only have to change both place listener and tnsp.**
+
+<img width="940" height="530" alt="image" src="https://github.com/user-attachments/assets/25ce4ca6-a273-4d62-9ae3-3816b030df3d" />
+
+## 2.Create TNSnames file with manual method.
+
+**For manually create tnsnames we have go tns location $ORACLE_HOME/network/admin location have to open the file by vi editor and inserted the details.**
+
+## 3.Perform DB connectivity using service name:
+
+**Its connect through tnsp name ‘tnstest’ as currently my listener is upon running.**
+
+<img width="940" height="386" alt="image" src="https://github.com/user-attachments/assets/92cb17c7-e710-4636-b18b-edf2139c1bbe" />
+
+<img width="703" height="201" alt="image" src="https://github.com/user-attachments/assets/4da6400c-69f3-44b4-ac4c-ac3f86ee2730" />
+
+**Now stop the listener then have to connect normally.**
+
+<img width="940" height="442" alt="image" src="https://github.com/user-attachments/assets/eb31718b-12d7-4197-9c37-a3556a89a5e8" />
+
+## 4.List out some ORA error if user is not able to do connectivity  using service name due to listener issues?
+
+**No listener: 12541**
+
+<img width="896" height="246" alt="image" src="https://github.com/user-attachments/assets/14e5bb75-44ae-48cf-b995-1aa746d26c10" />
+
+**Tns not found, its not registered. 12154**
+
+<img width="940" height="161" alt="image" src="https://github.com/user-attachments/assets/ef9861df-5fcc-4e58-a86e-e3793aa837d7" />
+
+## 5.How to stop, start the Listener Process?
+
+**Lsnrctl start name(listener name)/ Lsnrctl stop name(listener name)**
+
+## 6.How to check status of listener?
+
+**Lsnrctl status name(listener name)**
+
+## 7.What command you will use to reload listener?
+
+**Comm: lsnrctl reload name(listener name)**
+
+<img width="940" height="204" alt="image" src="https://github.com/user-attachments/assets/b1cc64eb-9471-4b50-ab62-30d3a35cef80" />
+
+## 8.How to check listener status from OS prompt?
+
+**Comm: ps -ef|grep tns **
+
+**Currently listener running.**
+
+<img width="940" height="90" alt="image" src="https://github.com/user-attachments/assets/611c3cbe-1c05-4ad7-9a5e-64e4247639c6" />
+
+## 9.How to kill listener process(PID) from OS prompt?
+
+**I have checked from os prompt listener is running and pid is 10273, will kill by comm ‘kill -9 pid’ from root user.**
+
+<img width="940" height="173" alt="image" src="https://github.com/user-attachments/assets/e042ea05-4007-4b72-ab5a-75c26db6d12f" />
+
+## 10.How to check listener logs?
+
+**If we check listener status there we get to know the listener log location.**
+
+/u01/app/oracle/diag/tnslsnr/localhost/listest/alert/log.xml
+
+<img width="940" height="347" alt="image" src="https://github.com/user-attachments/assets/465fd142-55a7-4047-8094-9dd4e78840ce" />
+
