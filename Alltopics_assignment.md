@@ -158,7 +158,7 @@
 
 # DB CREATE/DROP & MULTIPLEXING:
 
-# 2. Multiplexing of Controlfile to location '/u02/app/control03.ctl'
+## 2. Multiplexing of Controlfile to location '/u02/app/control03.ctl'
 
 **Currently I have only two control files ‘control01’ and ‘control02’.**
 
@@ -176,7 +176,7 @@
 
 <img width="940" height="468" alt="image" src="https://github.com/user-attachments/assets/316604a5-e56d-47bf-9092-363c8fd103b4" />
 
-# 3.Multiplexing of Group & Member of Redologfile to different location.
+## 3.Multiplexing of Group & Member of Redologfile to different location.
 
 Currently I have three groups and each group has only one member and location also same.
 
@@ -193,7 +193,7 @@ Currently I have three groups and each group has only one member and location al
 
 **We cant resize the existing online logs, we have to create another group and provide the size accordingly like current size is for each group 200MB if we want to size 300MB the have to create another group 4.**
 
-## Startup & Shutdown Stages:
+# Startup & Shutdown Stages:
 
 ## 1.How to start DB in restricted mode.
 
