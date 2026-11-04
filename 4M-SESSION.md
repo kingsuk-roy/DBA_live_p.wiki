@@ -1,4 +1,4 @@
-## 1.	After creation the  DB Going to run runinstaller no happening, not able to see what is the reason.
+## 1. During oracle installation going to run runinstaller no happening, not able to see what is the reason.
 **: Its mainly display related issues in putty, so for that we have to install one software excloude have to do some changes then problem will be resolve.**
 
 ## 2.	Manual database creation steps.
