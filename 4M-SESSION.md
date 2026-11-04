@@ -10,3 +10,8 @@
 ## 4.	Why we run runinstaller during oracle software installation if we not run what will happen.
 **: Creates and configure oracle home , Its install oracle database software binaries.**
 **This activity will be missing, central oracle inventory directory will not create.**
+
+## 5. During oracle installation where log get stored, oracle successfully installed or not any error we received or not .
+  **: Its get stored inside oraInvetry location logs (/u01/app/oraInventory).**
+
+<img width="876" height="251" alt="image" src="https://github.com/user-attachments/assets/35308252-37d9-4003-96d2-ec13f2c82c69" />
