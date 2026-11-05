@@ -26,5 +26,11 @@
 
 <img width="1152" height="427" alt="image" src="https://github.com/user-attachments/assets/38f0af51-6588-4ca7-bdd9-17ee57183772" />
 
+# 8. Any DB created or deleted for that, suddenly getting any error you not there later how you get to know the exact reson behind and what need to fix.
+ **: For DB creation or deletion related log get stored inside oracle_base/cfgtoollogs location (/u01/app/oracle/cfgtoollogs/dbca) inside dbca directory we get to see specific sid name and there logs and trace files also there.**
 
- 
+<img width="966" height="592" alt="image" src="https://github.com/user-attachments/assets/538202fb-5afd-4103-ba8c-aaf73368ee85" />
+
+# 9. If we are creating DB manually not using DBCA, then where creatin related log get stored.
+
+ **: For manual creation we have to check alert log and trace file for any issues or errors.**
