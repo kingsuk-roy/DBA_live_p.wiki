@@ -3,7 +3,7 @@
 It receive the client request and established the connection between client and database instance**
 
 # 2. What is Tnsp?
-**: Its is a client end network service which conatin ip address, port no and sid name. Which helps to established the connection.**
+**: Its is a client side network service which conatin ip address, port no and sid name. Which helps to established the connection.**
 
 # 3. What is sqlnet.ora for which purpose its used.
  **: sqlnet.ora controls oracle net communication settings, authentication and connectionn timedout.**
