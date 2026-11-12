@@ -13,3 +13,4 @@
 13. How can u set in oem configuration for that you will receive alert via mail.
 14. After rac 2node steup which things i have to mendatory that installation need to complete.
 15. Tell me some performance related issues u faced in DB 
+16. If you have one container 5 pluggable where will be the alert log location of pluggable db
