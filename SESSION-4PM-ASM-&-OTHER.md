@@ -15,18 +15,38 @@
 
 **In snapshoot standby its act like a primary, db status is in read and write mode, user can do their select,insert,uodate activity. Mainly its for tseting abd development purpose, redo received from primary but applied stopped at snapshot standby as MRP process stopped. Generally we convert physical standby to snapshot standby for testing and developemnt activity.**
 
-6. What is your backup policy in your organization.
-: Always three physical and logical backup available, its redudancy three.
+# 6. What is your backup policy in your organization.
+**: Always three physical and logical backup available, its redudancy three.**
 
-7. What is the difference betweeen cumulative and incremental backup.
-: 
-8. if you are cloning one pluggable db inside same container, can i do it in open stataus or have to dismount the pdb.
-9. What about the pluggable db archive log location.
-10. Why we use pdb and cdb concept.
-11. My db is no archive log mode can i take rman backup.
-12. Which parameter or which things i have to set must before taking rman backup.
-13. How can u set in oem configuration for that you will receive alert via mail.
-14. After rac 2node steup which things i have to mendatory that installation need to complete.
+# 7. What is the difference betweeen cumulative and incremental backup.
+**: Cumulative backup always start from last zero level backup whatever block changes it will take backup.**
+
+**: Incremental it will taken from last level one backup to till whatever block changes it will take that that block copy.**
+
+# 8. if you are cloning one pluggable db inside same container, can i do it in open stataus or have to mount the pdb.
+**: There is no fix that we have stop or open any stat we can do cloning.**
+
+# 9. What about the pluggable db archive log location.
+**: In pdb and cdb architecture there same location for all pdb not separated as all are using same instance, online log file same for all, when its archiving its difficult to separate no ways are there.**
+
+# 10. Why we use pdb and cdb concept.
+**: if any company have three different DB, its located in three different server, its mainly costful maintenace cost also high, in pdb cdb, all three db using same instsnce and same server, it very efficient cost also reduced easy to manage and maintenace cost also less for that.**
+
+# 11. My db is no archive log mode can i take rman backup.
+**: In open mode of db i cant take rman backup, if db in mount state with no archive then can take backup.**
+
+# 12. Which parameter or which things i have to set must before taking rman backup.
+**: As per understanding db should be in archivelog mode, and sufficient space should be there in backup area.**
+
+# 13. How can u set in oem configuration for that you will receive alert via mail.
+**: **
+# 14. After rac 2node steup which things i have to mendatory that installation need to complete.
+**: **
 15. Tell me some performance related issues u faced in DB 
-16. If you have one container 5 pluggable where will be the alert log location of pluggable db
-17. What is reblancing power have u ever change it or any idea on that.
+
+# 16. If you have one container 5 pluggable where will be the alert log location of pluggable db
+**: Alert log location is only one for container we can get information from there each pdb**.
+
+# 17. What is reblancing power have u ever change it or any idea on that.
+**: Reblancing power is, when any new disk added or dropped then happen how fast it will happen denote that power,default value is 1, if we use power limit more so it will impact on i/o, there should be performace issues in production, always we use it nominal in business hour.**
+**we can check : show reblacing_power_limit**
