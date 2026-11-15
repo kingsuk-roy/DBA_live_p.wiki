@@ -1,11 +1,19 @@
 # 1. What is disk partitioning and how you will do that.
-**: Partion or devided the the disk space into two part that we can called as disk partitioning, generally partion the disk space for allocationg it to different disk group. by command fdisk and mentiong disk path.**
+**: Partion or devided the disk into two or more logical part that we can called as disk partitioning, After partitioning we can allocate then in different different disk group like data,fra,backup. by command lsblk we get to see the dik and exact space, by using fdisk and mentioned path we can partition it. again we can check it by lsblk for how many partition is there for that disk.**
 
 # 2. Disk header status canditate menas?
-**: Disk is there and redy for adding in disk group.**
+**: Disk is there and redy for adding in a disk group.**
 
 # 3. How many types of header status is there can you expalin.
-**: Generally three types memeber, canditate and former.**
+**: Mainly four types memeber, canditate,provisioned and former.**
+
+**Memeber: Disk is already added in a diskgroup.**
+
+**Canditate: Disk is ready can add in a diskgroup.**
+
+**Proviosioned: Disk has been prepared for diskgroup not yet part.**
+
+**Former: Disk was previously part of a disk group currently removed.**
 
 # 4. After adding new disk in disk group what you will do and what will happen exactly after added the disk.
 **: I will do scandisk command, for scanning the disk, then reblancing will happen, oracle will automatically reblanced all the extents with all disks in the disk group**.
