@@ -2,7 +2,7 @@
 **: Its mainly display related issues in putty, so for that we have to install one software excloude have to do some changes then problem will be resolve.**
 
 # 2.	Manual database creation steps.
-**:  Mandatory directory path have to check, if its not there we have to create, have to create nominal pfile in home/dbs location and password file for sys user. manual entry in /etc/oratab location. Run the DB creation script then, we have to run cataproc.sql and catalog.sql script.**
+**:  Mandatory directory path have to check, if its not there we have to create, have to create nominal pfile in home/dbs location and password file for sys user. manual entry in /etc/oratab location. Start the DB in nomount state and run the DB creation script then, we have to run cataproc.sql and catalog.sql script.**
 
 # 3.	Why we run two script root.sh at the end oracle software installation.
 **: Its perform additional os-level setup required by oracle installation. Also set the central oracle inventory directory (/etc/oratab).** 
